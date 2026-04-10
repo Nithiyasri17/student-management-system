@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - Student Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h2>Student Management Dashboard</h2>
+      <div id="userInfo" class="muted"></div>
+    </div>
+    <div class="top-controls">
+      <button id="themeToggle" class="small-btn">🌙 Theme</button>
+      <button id="logoutBtn" class="small-btn danger">Logout</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <main class="container">
+    <!-- Admin panel -->
+    <section id="adminPanel" class="card">
+      <h3>Admin Panel — Add / Edit Student</h3>
+      <form id="studentForm">
+        <input type="hidden" id="editIndex" value="" />
+        <div class="form-grid">
+          <input id="name" placeholder="Student Name" required />
+          <input id="roll" placeholder="Roll (unique)" required />
+          <input id="marks" type="number" min="0" max="100" placeholder="Marks" required />
+          <input id="attendance" type="number" min="0" max="100" placeholder="Attendance (%)" required />
+        </div>
+        <div class="form-row">
+          <button type="submit" class="primary-btn">Save</button>
+          <button type="button" id="clearBtn" class="btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Notices -->
+    <section class="card">
+      <h3>Notifications</h3>
+      <div id="notices" class="notices"></div>
+      <div id="postNoticeArea" class="post-notice">
+        <input id="noticeInput" placeholder="Write notice (admin only)" />
+        <button id="postNoticeBtn" class="primary-btn">Post Notice</button>
+      </div>
+    </section>
+
+    <!-- Students -->
+    <section class="card">
+      <h3>Students</h3>
+      <input id="search" placeholder="Search by name or roll" class="search" />
+      <div class="table-wrap">
+        <table id="studentTable">
+          <thead>
+            <tr><th>Name</th><th>Roll</th><th>Marks</th><th>Attendance</th><th>Prediction</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="card charts">
+      <div class="chart-card">
+        <h4>Marks Overview</h4>
+        <canvas id="marksChart"></canvas>
+        <p id="marksAvg" class="muted"></p>
+      </div>
+      <div class="chart-card">
+        <h4>Attendance Overview</h4>
+        <canvas id="attChart"></canvas>
+        <p id="attAvg" class="muted"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted">
+    Project by: Nethra, Naveen, Nithiyasri, Nandhini, Preethi
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

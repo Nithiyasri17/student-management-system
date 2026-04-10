@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Management - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-bg">
+  <div class="login-box">
+    <h1>Student Management System</h1>
+
+    <form id="loginForm" class="login-form">
+      <input id="username" type="text" placeholder="Username / Roll No" required />
+      <input id="password" type="password" placeholder="Password" required />
+      <select id="roleSelect" required>
+        <option value="admin">Admin</option>
+        <option value="student">Student</option>
+      </select>
+      <button type="submit" class="primary-btn">Login</button>
+    </form>
+
+    <p class="hint">Admin credentials: <b>admin</b> / <b>1234</b><br>Student credentials: roll number as username & password (e.g. <b>24BIT040</b> / <b>24BIT040</b>)</p>
+  </div>
+
+  <script>
+    // Login handler: reads role selection. Admin: admin/1234. Student: roll == username == password
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value.trim();
+      const role = document.getElementById("roleSelect").value;
+
+      if (role === "admin") {
+        if (u === "admin" && p === "1234") {
+          localStorage.setItem("loggedUser", JSON.stringify({ role: "admin", username: "admin" }));
+          window.location.href = "dashboard.html";
+          return;
+        } else {
+          alert("Invalid admin credentials.");
+          return;
+        }
+      }
+
+      // student login
+      const students = JSON.parse(localStorage.getItem("students_v3")) || [];
+      const found = students.find(s => s.roll === u && p === u);
+      if (found) {
+        localStorage.setItem("loggedUser", JSON.stringify({ role: "student", roll: found.roll }));
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Invalid student credentials. Make sure role is Student and both username & password are your roll number.");
+      }
+    });
+  </script>
+</body>
+</html>
